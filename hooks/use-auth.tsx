@@ -54,6 +54,8 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       const isAuthPage = pathname === "/login" || pathname === "/signup";
       if (user && isAuthPage) {
         router.replace("/");
+      }else if(!user && !isAuthPage){
+        router.replace("/login");
       }
     }
   }, [user, isLoading, pathname, router]);

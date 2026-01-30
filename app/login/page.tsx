@@ -10,15 +10,18 @@ import Link from "next/link";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 
+import { useAuth } from "@/hooks/use-auth";
 import { api } from "@/lib/api";
 import { useRouter } from "next/navigation";
 import { toast } from "react-hot-toast";
 
 export default function LoginPage() {
+  const { isLoading: isAuthLoading, checkAuth } = useAuth();
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
 
   const {
     register,
@@ -37,6 +40,7 @@ export default function LoginPage() {
       
       if (response.data.success) {
         toast.success(response.data.message || "Welcome back!");
+        await checkAuth();
         setTimeout(() => {
           router.push("/");
         }, 1000);
@@ -62,6 +66,7 @@ export default function LoginPage() {
     }
   };
 
+  if (isAuthLoading) return null;
   return (
     <div className="relative min-h-screen w-full flex items-center justify-center bg-slate-50 dark:bg-[#020617] overflow-hidden transition-colors duration-500">
       {/* Background Orbs */}

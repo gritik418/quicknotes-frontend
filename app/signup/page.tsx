@@ -12,13 +12,16 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "react-hot-toast";
+import { useAuth } from "@/hooks/use-auth";
 
 export default function SignupPage() {
+  const { isLoading: isAuthLoading, checkAuth } = useAuth();
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
 
   const {
     register,
@@ -37,6 +40,7 @@ export default function SignupPage() {
 
       if (response.data.success) {
         toast.success(response.data.message || "Account created successfully!");
+        await checkAuth();
         setTimeout(() => {
           router.push("/");
         }, 1000);
@@ -61,6 +65,7 @@ export default function SignupPage() {
       setIsLoading(false);
     }
   };
+  if (isAuthLoading) return null;
 
   return (
     <div className="relative min-h-screen w-full flex items-center justify-center bg-slate-50 dark:bg-[#020617] overflow-hidden transition-colors duration-500 py-12">

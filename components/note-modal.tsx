@@ -75,19 +75,19 @@ export function NoteModal({ isOpen, onClose, onSubmit, initialData, isLoading }:
             </div>
 
             <form onSubmit={handleSubmit(handleFormSubmit)} className="p-8 space-y-6">
-              <div className="space-y-2">
+              <div className="space-y-2 flex flex-col">
                 <label className="text-xs font-bold uppercase tracking-widest text-slate-400 ml-1">
                   Title
                 </label>
                 <Input
                   {...register("title")}
                   placeholder="Give your note a title..."
-                  className="h-14 rounded-2xl bg-slate-50/50 dark:bg-slate-950/50 border-slate-200/50 dark:border-slate-800/50 focus:bg-white text-lg font-semibold"
+                  className="h-14 rounded-2xl bg-slate-50/50 dark:bg-slate-950/50 border-slate-200/50 dark:border-slate-800/50 text-lg font-semibold"
                   error={errors.title?.message}
                 />
               </div>
 
-              <div className="space-y-2">
+              <div className="space-y-2 flex flex-col">
                 <label className="text-xs font-bold uppercase tracking-widest text-slate-400 ml-1">
                   Content
                 </label>

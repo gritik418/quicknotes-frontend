@@ -4,13 +4,18 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { LoginSchema, type LoginInput } from "@/schemas/login.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowRightIcon, Eye, EyeOff, Lock, LogIn, Mail } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 
+import { api } from "@/lib/api";
+import { useRouter } from "next/navigation";
+import { toast } from "react-hot-toast";
+
 export default function LoginPage() {
+  const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -18,6 +23,7 @@ export default function LoginPage() {
   const {
     register,
     handleSubmit,
+    setError: setFormFieldError,
     formState: { errors },
   } = useForm<LoginInput>({
     resolver: zodResolver(LoginSchema),
@@ -27,12 +33,30 @@ export default function LoginPage() {
     setIsLoading(true);
     setError(null);
     try {
-      // Mock API call - in reality, this would be axios.post('/api/login', data)
-      console.log("Login data:", data);
-      await new Promise((resolve) => setTimeout(resolve, 1500));
-      // alert("Login successful! Redirecting...");
+      const response = await api.post("/auth/login", data);
+      
+      if (response.data.success) {
+        toast.success(response.data.message || "Welcome back!");
+        setTimeout(() => {
+          router.push("/");
+        }, 1000);
+      }
     } catch (err: any) {
-      setError(err?.response?.data?.message || "Something went wrong. Please try again.");
+      const apiResponse = err?.response?.data;
+      
+      if (apiResponse?.errors) {
+        Object.entries(apiResponse.errors).forEach(([field, message]) => {
+          setFormFieldError(field as keyof LoginInput, {
+            type: "server",
+            message: message as string,
+          });
+        });
+        setError("Please fix the errors below.");
+      } else {
+        const errorMessage = apiResponse?.message || "Invalid credentials. Please try again.";
+        setError(errorMessage);
+        toast.error(errorMessage);
+      }
     } finally {
       setIsLoading(false);
     }
@@ -65,23 +89,12 @@ export default function LoginPage() {
               QuickNotes
             </h1>
             <p className="text-slate-500 dark:text-slate-400 font-medium">
-              Secure access to your digital sanctuary
+              Secure access to your notes
             </p>
           </div>
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-            <AnimatePresence mode="wait">
-              {error && (
-                <motion.div
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: "auto" }}
-                  exit={{ opacity: 0, height: 0 }}
-                  className="p-4 text-sm font-semibold text-red-500 bg-red-50 dark:bg-red-900/20 border border-red-100 dark:border-red-900/30 rounded-2xl"
-                >
-                  {error}
-                </motion.div>
-              )}
-            </AnimatePresence>
+           
 
             <div className="space-y-4">
               <div className="relative group/field">

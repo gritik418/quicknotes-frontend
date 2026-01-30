@@ -1,36 +1,80 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# QuickNotes
 
-## Getting Started
+QuickNotes is a premium, modern note-taking application designed for speed, security, and a delightful user experience. Built with **Next.js 15**, **TypeScript**, and **Tailwind CSS 4**, it features a sophisticated UI with smooth animations, glassmorphism, and a robust authentication system.
 
-First, run the development server:
+## ✨ Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+### 🔐 Authentication & Security
+- **Secure JWT Auth**: Full Login and Signup flows using JSON Web Tokens.
+- **Form Validation**: Type-safe form handling with **Zod** and **React Hook Form**.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 📝 Dashboard & CRUD
+- **Note Management**: Create, view, edit, and delete notes instantly.
+- **Dynamic Search**: Real-time filtering of notes by title or content.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 👤 User Profile
+- **Account Manage**: Dedicated profile screen to update display name and password.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-## Learn More
+## 🚀 Tech Stack
 
-To learn more about Next.js, take a look at the following resources:
+- **Framework**: [Next.js 15+](https://nextjs.org/) (App Router)
+- **Language**: [TypeScript](https://www.typescriptlang.org/)
+- **Styling**: [Tailwind CSS 4](https://tailwindcss.com/)
+- **Animations**: [Framer Motion](https://www.framer.com/motion/)
+- **API Client**: [Axios](https://axios-http.com/)
+- **Forms**: [React Hook Form](https://react-hook-form.com/) & [Zod](https://zod.dev/)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Installation
 
-## Deploy on Vercel
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/gritik418/quicknotes-frontend.git
+   cd quicknotes-frontend
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+2. **Install dependencies**:
+   ```bash
+   npm install
+   ```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+3. **Configure environment variables**:
+   Create a `.env.local` file in the root directory:
+   ```env
+   NEXT_PUBLIC_API_URL=http://localhost:8000/api
+   ```
+
+4. **Start the development server**:
+   ```bash
+   npm run dev
+   ```
+
+5. **Open the app**:
+   Navigate to [http://localhost:3000](http://localhost:3000)
+
+---
+
+## 📈 Scalability & Production Note
+
+This implementation is designed with scalability in mind. For a full-scale production environment, the following architectural upgrades would be recommended:
+
+1. **Caching & Data Fetching**:
+   - Replace standard `useEffect` fetching with **TanStack Query (React Query)** to handle automatic caching, background revalidation, and optimistic UI updates.
+
+2. **Global State**:
+   - For more complex note structures (folders, tags, shared notes), transition from Context API to **Zustand** or **Redux Toolkit** for more granular performance control.
+
+3. **Performance**:
+   - Implement **Server Components** for initial data fetching where possible to reduce bundle size and improve LCP (Largest Contentful Paint).
+   - Use **Next.js Image Optimization** for any user-uploaded assets.
+
+4. **Microservices Integration**:
+   - The centralized `lib/api.ts` Axios instance allows for easy configuration of API Gateways or multiple microservice base URLs in the future.
+
+5. **Security**:
+   - Implement **CSRF Protection** and refine **CORS** policies.
+
+---
+
+Built with ❤️
